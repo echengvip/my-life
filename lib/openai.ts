@@ -2,9 +2,10 @@ import OpenAI from "openai"
 
 export const openai = new OpenAI({
   apiKey: process.env.OPENAI_API_KEY,
+  baseURL: "https://api.deepseek.com/anthropic",
 })
 
-export const AI_MODEL = "gpt-4o-mini"
+export const AI_MODEL = "deepseek-v4-pro"
 
 export interface AISummaryInput {
   records: {

@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Tailwind v4 Theme — Design System
+   ============================================================ */
+
+@theme inline {
+  /* ---- Colors ---- */
+  --color-primary: #4F7DF3;
+  --color-primary-light: #6B95FF;
+  --color-primary-dark: #3456C2;
+  --color-success: #57C27A;
+  --color-warning: #FFB84D;
+  --color-danger: #FF6B6B;
+  --color-info: #4DA3FF;
+  --color-bg: #F7F8FC;
+  --color-card: #FFFFFF;
+  --color-text-primary: #1F2937;
+  --color-text-secondary: #6B7280;
+  --color-border: #E5E7EB;
+
+  /* ---- Border Radius ---- */
+  --radius-sm: 12px;
+  --radius: 20px;
+  --radius-lg: 28px;
+  --radius-btn: 14px;
+  --radius-full: 9999px;
+
+  /* ---- Shadows ---- */
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 12px 30px rgba(0, 0, 0, 0.12);
+
+  /* ---- Typography ---- */
+  --text-h1: 28px;
+  --text-h1--font-weight: 700;
+  --text-h2: 22px;
+  --text-h2--font-weight: 600;
+  --text-h3: 18px;
+  --text-h3--font-weight: 500;
+  --text-body: 16px;
+  --text-body--font-weight: 400;
+  --text-small: 14px;
+  --text-small--font-weight: 400;
+  --text-caption: 12px;
+  --text-caption--font-weight: 300;
+
+  /* ---- Font Family ---- */
+  --font-sans: "Inter", "PingFang SC", "SF Pro", system-ui, -apple-system, sans-serif;
+}
+
+/* ============================================================
+   CSS Variables（供 CSS-in-JS 或内联样式引用）
+   ============================================================ */
+
+:root {
+  --primary: #4F7DF3;
+  --primary-light: #6B95FF;
+  --primary-dark: #3456C2;
+  --success: #57C27A;
+  --warning: #FFB84D;
+  --danger: #FF6B6B;
+  --info: #4DA3FF;
+  --bg: #F7F8FC;
+  --card: #FFFFFF;
+  --text-primary: #1F2937;
+  --text-secondary: #6B7280;
+  --border: #E5E7EB;
+}
+
+/* ============================================================
+   Dark Mode
+   ============================================================ */
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0F172A;
+    --card: #111827;
+    --text-primary: #F9FAFB;
+    --text-secondary: #9CA3AF;
+  }
+}
+
+.dark {
+  --bg: #0F172A;
+  --card: #111827;
+  --text-primary: #F9FAFB;
+  --text-secondary: #9CA3AF;
+}
+
+/* ============================================================
+   Base Reset
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: "Inter", "PingFang SC", "SF Pro", system-ui, -apple-system, sans-serif;
+  background-color: var(--bg);
+  color: var(--text-primary);
+}
+
+/* ============================================================
+   Mobile Utilities
+   ============================================================ */
+
+/* Hide scrollbar */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Safe area padding（iOS notch / home indicator） */
+.safe-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.safe-left {
+  padding-left: env(safe-area-inset-left, 0px);
+}
+
+.safe-right {
+  padding-right: env(safe-area-inset-right, 0px);
+}
